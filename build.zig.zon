@@ -1,0 +1,20 @@
+.{
+    .name = .Renderer,
+    .version = "0.0.0",
+    .fingerprint = 0x8efc3cae8a65ed8,
+    .minimum_zig_version = "0.16.0",
+    .dependencies = .{
+        .ecs = .{
+            .url = "git+https://github.com/prime31/zig-ecs#dcfaddf1011f4a543127e67df89c314d98387d8f",
+            .hash = "entt-1.0.0-qJPtbL7vAgBQJsEfw-QB-C5WSHXZ7dStpwj6cGwfDCc0",
+        },
+    },
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+        // For example...
+        //"LICENSE",
+        //"README.md",
+    },
+}
