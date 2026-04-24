@@ -3,12 +3,16 @@ const std = @import("std");
 pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
+    const zig_metal_dep = b.dependency("zig_metal", .{
+        .target = target,
+        .optimize = optimize,
+    });
     const mod = b.addModule("Renderer", .{
         .root_source_file = b.path("src/root.zig"),
         .target = target,
     });
 
-    const sdl_mod = b.addModule("sdl", .{ .root_source_file = b.path("src/sdl.zig"), .target = target });
+    const zig_metal_mod = zig_metal_dep.module("zig_metal");
 
     const exe = b.addExecutable(.{
         .name = "renderer",
@@ -17,13 +21,17 @@ pub fn build(b: *std.Build) void {
             .target = target,
             .optimize = optimize,
             .link_libc = true,
-            .imports = &.{ .{ .name = "Renderer", .module = mod }, .{ .name = "sdl", .module = sdl_mod } },
+            .imports = &.{
+                .{ .name = "Renderer", .module = mod },
+                .{ .name = "zig_metal", .module = zig_metal_mod },
+            },
         }),
     });
 
-    exe.root_module.linkSystemLibrary("SDL2", .{
-        .use_pkg_config = .force,
-    });
+    exe.root_module.linkFramework("Foundation", .{});
+    exe.root_module.linkFramework("AppKit", .{});
+    exe.root_module.linkFramework("Metal", .{});
+    exe.root_module.linkFramework("MetalKit", .{});
 
     b.installArtifact(exe);
 
